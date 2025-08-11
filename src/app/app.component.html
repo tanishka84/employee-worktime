@@ -1,23 +1,32 @@
 <h1>Employee Work Time Summary</h1>
+<div>Loaded employees: {{ employees.length }}</div>
+<!-- Employee Table -->
 <table>
   <thead>
   <tr>
     <th>Name</th>
-    <th>Total Time Worked</th>
+    <th>Total Time Worked (hrs)</th>
   </tr>
   </thead>
   <tbody>
-  <tr *ngFor="let emp of employees" [ngClass]="{'low-hours': emp.totalTime < 100}">
+  <tr
+    *ngFor="let emp of employees"
+    [ngClass]="{ 'low-hours': emp.totalTime < 100 }"
+  >
     <td>{{ emp.name }}</td>
     <td>{{ emp.totalTime }}</td>
   </tr>
   </tbody>
 </table>
-<div style="max-width: 400px; margin-top: 30px;">
-  <canvas baseChart
-          [data]="pieChartData"
-          [labels]="pieChartLabels"
-          [chartType]="pieChartType"
-          [options]="pieChartOptions">
+
+<!-- Pie Chart Section -->
+<div class="chart-container">
+  <canvas
+    baseChart
+    [data]="pieChartData"
+    [labels]="pieChartLabels"
+    [type]="pieChartType"
+    [options]="pieChartOptions"
+  >
   </canvas>
 </div>
