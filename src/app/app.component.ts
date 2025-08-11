@@ -10,11 +10,10 @@ interface TimeEntry {
 }
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [CommonModule, NgFor, NgClass, BaseChartDirective, HttpClientModule],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
+    selector: 'app-root',
+    imports: [CommonModule, NgFor, NgClass, BaseChartDirective, HttpClientModule],
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
   title = 'employee-worktime';
