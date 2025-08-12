@@ -1,0 +1,24 @@
+{
+  "timeentries": [
+    {
+      "EmployeeName": "Alice Johnson",
+      "StartTimeUtc": "2025-08-10T08:00:00Z",
+      "EndTimeUtc": "2025-08-10T16:00:00Z"
+    },
+    {
+      "EmployeeName": "Bob Smith",
+      "StartTimeUtc": "2025-08-10T09:00:00Z",
+      "EndTimeUtc": "2025-08-10T17:30:00Z"
+    },
+    {
+      "EmployeeName": "Charlie Davis",
+      "StartTimeUtc": "2025-08-10T07:30:00Z",
+      "EndTimeUtc": "2025-08-10T12:30:00Z"
+    },
+    {
+      "EmployeeName": "Alice Johnson",
+      "StartTimeUtc": "2025-08-11T08:00:00Z",
+      "EndTimeUtc": "2025-08-11T15:30:00Z"
+    }
+  ]
+}

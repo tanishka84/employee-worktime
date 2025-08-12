@@ -2,6 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+export interface TimeEntry {
+  EmployeeName: string;
+  StartTimeUtc?: string;
+  StarTimeUtc?: string; // Handle the typo in the API data
+  EndTimeUtc?: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -10,7 +17,7 @@ export class EmployeeService {
 
   constructor(private http: HttpClient) {}
 
-  getTimeEntries(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl);
+  getTimeEntries(): Observable<TimeEntry[]> {
+    return this.http.get<TimeEntry[]>(this.apiUrl);
   }
 }

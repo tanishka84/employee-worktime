@@ -1,32 +1,54 @@
-<h1>Employee Work Time Summary</h1>
-<div>Loaded employees: {{ employees.length }}</div>
-<!-- Employee Table -->
-<table>
-  <thead>
-  <tr>
-    <th>Name</th>
-    <th>Total Time Worked (hrs)</th>
-  </tr>
-  </thead>
-  <tbody>
-  <tr
-    *ngFor="let emp of employees"
-    [ngClass]="{ 'low-hours': emp.totalTime < 100 }"
-  >
-    <td>{{ emp.name }}</td>
-    <td>{{ emp.totalTime }}</td>
-  </tr>
-  </tbody>
-</table>
+<div class="container">
+  <h1>Employee Work Time Summary</h1>
+    <div class="stats">
+  <div class="stat-item">
+    <div class="stat-number">{{ totalEmployees }}</div>
+    <div class="stat-label">Total Employees</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">{{ totalHours | number:'1.1-1' }}</div>
+    <div class="stat-label">Total Hours</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">{{ averageHours | number:'1.1-1' }}</div>
+    <div class="stat-label">Average Hours</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">{{ lowHoursCount }}</div>
+    <div class="stat-label">Low Hours (&lt;100)</div>
+  </div>
+</div>
 
-<!-- Pie Chart Section -->
-<div class="chart-container">
-  <canvas
-    baseChart
-    [data]="pieChartData"
-    [labels]="pieChartLabels"
-    [type]="pieChartType"
-    [options]="pieChartOptions"
-  >
-  </canvas>
+  <!-- Employee Table -->
+  <div class="table-container">
+    <table class="employee-table">
+      <thead>
+      <tr>
+        <th>Name</th>
+        <th>Total Time Worked (hrs)</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr
+        *ngFor="let employee of employees"
+        [ngClass]="{'low-hours': employee.totalTime < 100}">
+        <td>{{ employee.name }}</td>
+        <td>{{ employee.totalTime }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pie Chart -->
+  <div class="chart-container" *ngIf="employees.length > 0">
+    <h2>Employee Work Time Distribution</h2>
+    <div class="chart-wrapper">
+      <canvas
+        baseChart
+        [data]="pieChartData"
+        [type]="pieChartType"
+        [options]="pieChartOptions">
+      </canvas>
+    </div>
+  </div>
 </div>
